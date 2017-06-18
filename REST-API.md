@@ -1,44 +1,38 @@
-## API Calls:
-
 HyybridSpace uses a standard REST API based on express.js on NodeJS
 
-### Search:
+## Get results:
 The search call is used to get all evaluations 
-
-### Evaluations:
 
 Get all evaluations:
 ```
-curl http://127.0.0.1:3000/api/evaluations
-
-{"status":"success","data":[{"evalid":1,"person":1,"time":"20:06:36.467144","date":"2017-03-01T23:00:00.000Z","x":2,"y":4,"slider1":7,"slider2":null,"comment":"test"},{"evalid":2,"person":3,"time":"20:31:27.304949","date":"2017-03-01T23:00:00.000Z","x":22,"y":3,"slider1":2,"slider2":3,"comment":"test2"}],"message":"Retrieved ALL evaluations"}
+curl http://127.0.0.1:3000/api/search
+{"status":"success","data":[{"evalid":1,"person":1,"team":"Lag 1"
 ```
+
+### Filter results
+We are able to filter the results based on any of the parameters we get from doing the previous call. Some of the most useful are:
+- person
+- team
+- collection
+
 Get all evaluations of a person:
 ```
-# Get evaluations for person 3:
-curl http://127.0.0.1:3000/api/evaluations/person/3
+# Get evaluations for person 1:
+curl http://127.0.0.1:3000/api/search?person=1
 
-{"status":"success","data":[{"evalid":2,"person":3,"time":"20:31:27.304949","date":"2017-03-01T23:00:00.000Z","x":22,"y":3,"slider1":2,"slider2":3,"comment":"test2"}],"message":"Retrieved person evaluations"}
+{"status":"success","data":[{"evalid":1,"person":1,"team":"Lag 1",
 ```
-Get all evaluations of a team:  
-same as person, different url: http://127.0.0.1:3000/api/evaluations/person/3
-
-Get all evaluations of a collection:  
-Same as person, different url: http://127.0.0.1:3000/api/evaluations/person/3
-
-Get a specific evaluation:
+Get all evaluations of a person in a spesific team (person '1' team 'Lag 1'):  
 ```
-# Get data from evaluation 2
-curl http://127.0.0.1:3000/api/evaluation/2
-
-{"status":"success","data":{"evalid":2,"person":3,"time":"20:31:27.304949","date":"2017-03-01T23:00:00.000Z","x":22,"y":3,"slider1":2,"slider2":3,"comment":"test2"},"message":"Retrieved single evaluation"}
+curl "http://127.0.0.1:3000/api/search?person=1&team=Lag+1"
+{"status":"success","data":[{"evalid":1,"person":1,"team":"Lag 1","collection":"Ving68","x":2,"y"
 ```
 
-Add evaluation:
+## Add evaluation:
+When adding an evaluation, there must be a user sat up, with a password.
 ```
-# Adding evaluation for person 3
-curl --data "person=3&x=22&y=3&slider1=2&slider2=3&comment=test2&password=mypass" \
-http://127.0.0.1:3000/api/evaluation
+# Adding evaluation for person 1
+curl --data "person=1&x=22&y=3&slider1=2&slider2=3&comment=test2&password=heihei" http://127.0.0.1:3000/api/evaluation
 
 {"status":"success","message":"Inserted one evaluation"}
 ```
