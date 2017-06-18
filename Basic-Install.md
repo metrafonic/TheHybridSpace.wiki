@@ -1,5 +1,3 @@
-# Installing:
-
 There are two ways to install the service, through docker, or barebones on the server.
 
 For the docker version see [Docker Install](Docker-Install)
