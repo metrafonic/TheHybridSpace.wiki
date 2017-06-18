@@ -1,5 +1,7 @@
 HyybridSpace uses a standard REST API based on express.js on NodeJS
 
+**This guide is only meant for developers that want to make third party applications to connect to the service**
+
 ## Get results:
 The search call is used to get all evaluations 
 
