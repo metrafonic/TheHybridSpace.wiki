@@ -7,3 +7,6 @@ cd TheHybridSpace
 docker build -t  metrafonic/hybridspace .
 ```
 ## Run with docker-compose
+```
+docker-compose up -d
+```
