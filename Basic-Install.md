@@ -2,7 +2,7 @@
 
 There are two ways to install the service, through docker, or barebones on the server.
 
-For the docker version see [DOCKER.md](DOCKER.md)
+For the docker version see [Docker Install](Docker-Install)
 
 ## Requirements:
 This has only been tested on Fedora 25/26, other OS's will work, but may require some fine tuning to the instructions.
