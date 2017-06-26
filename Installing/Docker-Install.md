@@ -7,7 +7,7 @@ cd TheHybridSpace
 ```
 Create web service docker image
 ```
-docker build -t  thehybridspace_web Docker/hybridspace_web
+docker build -t  thehybridspace_web .
 ```
 Create database image:
 ```
