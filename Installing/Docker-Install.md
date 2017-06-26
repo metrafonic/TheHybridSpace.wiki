@@ -1,5 +1,8 @@
 This is the guide to running in a docker container, if you dont want to run via docker, see [Baisc Install](Basic-Install)
 
+## Features:
+With docker, everything is contained in the folder. All database files are placed in the `database` folder, allowing easy moving from server to server.
+
 ## Build docker images:
 Clone repo:
 ```
