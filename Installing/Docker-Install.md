@@ -3,6 +3,8 @@ This is the guide to running in a docker container, if you dont want to run via 
 ## Features:
 With docker, everything is contained in the folder. All database files are placed in the `database` folder, allowing easy moving from server to server.
 
+Settings can be customized by editing the `docker-compose.yml` file. This like the webui pass can be changed here.
+
 ## Build docker images:
 Clone repo:
 ```
