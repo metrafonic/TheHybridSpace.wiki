@@ -54,11 +54,12 @@ Restart Postrgesql:
 sudo systemctl restart postgresql
 ```
 
-# Install node dependancies
+## Install node dependancies
 npm install
 
-# Initialize PostgreSQL DB
+## Initialize PostgreSQL DB
 psql -h localhost -U postgres -f TheHybridSpace.sql
 
-#Start service
+## Start service
+
 npm start
