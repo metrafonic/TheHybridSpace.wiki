@@ -53,13 +53,18 @@ Restart Postrgesql:
 ```
 sudo systemctl restart postgresql
 ```
+Initialize database:
+```
+psql -h localhost -U postgres -f Docker/hybridspace_db/initdb.sql
+```
 
 ## Install node dependancies
+```
 npm install
+```
 
-## Initialize PostgreSQL DB
-psql -h localhost -U postgres -f TheHybridSpace.sql
-
-## Start service
-
+# Start:
+```
 npm start
+```
+Should be running on http://127.0.0.1:3000
