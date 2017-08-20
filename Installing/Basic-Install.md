@@ -55,7 +55,7 @@ sudo systemctl restart postgresql
 ```
 Initialize database:
 ```
-psql -h localhost -U postgres -f Docker/hybridspace_db/initdb.sql
+psql -h localhost -U yourusername -f Docker/hybridspace_db/initdb.sql
 ```
 
 ## Install node dependancies
